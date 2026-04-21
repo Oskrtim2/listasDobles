@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Historia Interactiva</title>
+<style>
+body { background:#0a0a0a; color:#aaffaa; font-family:Arial; text-align:center; }
+.container { width:60%; margin:auto; }
+button { background:#00ff88; border:none; padding:10px; margin:5px; cursor:pointer; }
+input { padding:10px; width:70%; }
+.box { border:1px solid #00ff88; padding:20px; margin:20px; }
+</style>
+</head>
+<body>
+<div class="container">
+<h1>Historia Interactiva PRO</h1>
+
+<div class="box">
+<h2>Escena actual</h2>
+<p>{{ current }}</p>
+</div>
+
+<div>
+<a href="/prev"><button>Anterior</button></a>
+<a href="/next"><button>Siguiente</button></a>
+<a href="/delete"><button>Eliminar</button></a>
+</div>
+
+<h3>Todas las escenas</h3>
+<ul>
+{% for scene in scenes %}
+<li>{{ loop.index0 }} - {{ scene }}</li>
+{% endfor %}
+</ul>
+
+<form action="/add" method="post">
+<input type="text" name="text" placeholder="Nueva escena">
+<button type="submit">Agregar escena</button>
+</form>
+
+</div>
+</body>
+</html>
